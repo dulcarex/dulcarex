@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import AtmosphereBackground from './components/AtmosphereBackground'
 import './media.css'
+import ProfessionalSite from './ProfessionalSite'
 
 type MediaKind = 'movie' | 'tv'
 type WatchStatus = 'watched' | 'watching' | 'watchlist' | 'dropped'
@@ -85,13 +86,14 @@ function SiteNav({ active = '', session = false, onSignOut }: SiteNavProps) {
       <div className="global-nav-links">
         <a className={active === 'archive' ? 'active' : ''} href="/archive">MEDIA ARCHIVE</a>
         <a className={active === 'creative' || active === 'youtube' ? 'active' : ''} href="/creative">CREATIVE</a>
+        <a className="domain-switch" href="https://dulcarex.com">PORTFOLIO ↗</a>
         {session && onSignOut && <button className="global-nav-signout" onClick={onSignOut}>SIGN OUT</button>}
       </div>
     </nav>
   )
 }
 
-export default function App() {
+function PersonalApp() {
   const [session, setSession] = useState<boolean>(false)
   const [entries, setEntries] = useState<Entry[]>([])
   const [query, setQuery] = useState('')
@@ -419,4 +421,11 @@ export default function App() {
       <footer className="archive-footer">DULCAMARA REX <span>·</span> A PERSONAL ARCHIVE <span>·</span> METADATA PROVIDED BY TMDB</footer>
     </main>
   )
+}
+
+
+export default function App() {
+  const host = window.location.hostname.toLowerCase()
+  const isPortfolio = host === 'dulcarex.com' || host === 'www.dulcarex.com'
+  return isPortfolio ? <ProfessionalSite /> : <PersonalApp />
 }
