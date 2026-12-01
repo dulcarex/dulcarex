@@ -77,17 +77,17 @@ function posterUrl(path: string | null) {
   return path ? `https://image.tmdb.org/t/p/w342${path}` : ''
 }
 
-type SiteNavProps = { active?: string; session?: boolean; onSignOut?: () => void }
+type SiteNavProps = { active?: string; showSignOut?: boolean; onSignOut?: () => void }
 
-function SiteNav({ active = '', session = false, onSignOut }: SiteNavProps) {
+function SiteNav({ active = '', showSignOut = false, onSignOut }: SiteNavProps) {
   return (
     <nav className="global-nav" aria-label="Main navigation">
       <a className="global-nav-brand" href="/">DULCAMARA REX</a>
       <div className="global-nav-links">
         <a className={active === 'archive' ? 'active' : ''} href="/archive">MEDIA ARCHIVE</a>
         <a className={active === 'creative' || active === 'youtube' ? 'active' : ''} href="/creative">CREATIVE</a>
-        <a className="domain-switch" href="https://dulcarex.com">PORTFOLIO ↗</a>
-        {session && onSignOut && <button className="global-nav-signout" onClick={onSignOut}>SIGN OUT</button>}
+        <a className="domain-switch" href={(window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '/?site=portfolio' : 'https://dulcarex.com'}>PORTFOLIO ↗</a>
+        {showSignOut && onSignOut && <button className="global-nav-signout" onClick={onSignOut}>SIGN OUT</button>}
       </div>
     </nav>
   )
@@ -257,7 +257,7 @@ function PersonalApp() {
     return (
       <main className="landing owner-page">
         <AtmosphereBackground />
-        <SiteNav session={session} onSignOut={signOut} />
+        <SiteNav showSignOut={session} onSignOut={signOut} />
         <section className="owner-login">
           <p className="eyebrow">PRIVATE ACCESS</p>
           <h1>{session ? 'Manage archive' : 'Owner sign in'}</h1>
@@ -290,7 +290,7 @@ function PersonalApp() {
     return (
       <main className="landing content-page">
         <AtmosphereBackground />
-        <SiteNav active={atYoutube ? 'youtube' : 'creative'} session={session} onSignOut={signOut} />
+        <SiteNav active={atYoutube ? 'youtube' : 'creative'} />
         <section className="content-shell">
           <p className="eyebrow">DULCAMARA REX / CREATIVE</p>
           {atYoutube ? (
@@ -354,7 +354,7 @@ function PersonalApp() {
     return (
       <main className="landing homepage">
         <AtmosphereBackground />
-        <SiteNav session={session} onSignOut={signOut} />
+        <SiteNav />
         <div className="identity"><h1>Dulcamara Rex</h1><blockquote className="homepage-quote"><span>“{homepageQuote.text}”</span><cite>— {homepageQuote.attribution}</cite></blockquote><p>COMING SOON</p></div>
       </main>
     )
@@ -363,7 +363,7 @@ function PersonalApp() {
   return (
     <main className="landing archive-page">
       <AtmosphereBackground />
-      <SiteNav active="archive" session={session} onSignOut={signOut} />
+      <SiteNav active="archive" />
 
       <section className="archive-shell">
         <div className="archive-intro">
@@ -426,6 +426,8 @@ function PersonalApp() {
 
 export default function App() {
   const host = window.location.hostname.toLowerCase()
-  const isPortfolio = host === 'dulcarex.com' || host === 'www.dulcarex.com'
+  const isLocal = host === 'localhost' || host === '127.0.0.1'
+  const localPreview = isLocal && new URLSearchParams(window.location.search).get('site') === 'portfolio'
+  const isPortfolio = host === 'dulcarex.com' || host === 'www.dulcarex.com' || localPreview
   return isPortfolio ? <ProfessionalSite /> : <PersonalApp />
 }

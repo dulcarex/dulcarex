@@ -23,6 +23,26 @@
     {
       "source": "/creative/youtube",
       "destination": "/"
+    },
+    {
+      "source": "/projects/arcadia",
+      "destination": "/"
+    },
+    {
+      "source": "/projects/caelus",
+      "destination": "/"
+    },
+    {
+      "source": "/projects/recombination-reader",
+      "destination": "/"
+    },
+    {
+      "source": "/resume",
+      "destination": "/"
+    },
+    {
+      "source": "/contact",
+      "destination": "/"
     }
   ]
 }
