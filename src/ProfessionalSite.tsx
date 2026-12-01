@@ -1,51 +1,5 @@
 import './professional.css'
 
-const projects = [
-  {
-    number: '01',
-    title: 'Arcadia',
-    subtitle: 'Daily Browser Gaming Platform',
-    stack: 'React · TypeScript · Vite · Supabase',
-    description: 'An independent browser-game platform built around original daily puzzles and short-form challenges.',
-    details: [
-      'Developed a collection of daily games spanning historical-year deduction, word unscrambling, and timed creative challenges.',
-      'Implemented daily puzzle selection, local attempt persistence, duplicate-attempt prevention, and device-local statistics.',
-      'Built curated phrase validation for offline gameplay and integrated Supabase for aggregated daily score distributions.'
-    ],
-    link: 'https://arcadia.net.gg/',
-    linkLabel: 'VISIT ARCADIA'
-  },
-  {
-    number: '02',
-    title: 'Caelus',
-    subtitle: 'Personal AI Assistant',
-    stack: 'Swift · iOS · Python · FastAPI · WebRTC',
-    description: 'A functional native iOS assistant prototype combining conversational AI, real-time voice interaction, and wearable-device integration.',
-    details: [
-      'Developed an iOS application connected to a Python backend for conversational AI workflows.',
-      'Integrated real-time voice interaction, speech recognition, text-to-speech, and speaker-identification components.',
-      'Added live web search so the assistant can retrieve current information during conversations.',
-      'Integrated the Meta smart-glasses camera workflow, allowing Caelus to capture and interpret visual input from the glasses; developed and tested through Xcode.'
-    ],
-    link: '',
-    linkLabel: ''
-  },
-  {
-    number: '03',
-    title: 'Recombination Reader',
-    subtitle: 'Computational Genomics · UCSC',
-    stack: 'Python · NCBI GenBank · Matplotlib',
-    description: 'A computational system for identifying and risk-assessing potential viral recombination events.',
-    details: [
-      'Applied k-mer indexing and sliding-window algorithms to identify candidate recombination regions.',
-      'Retrieved genome data from NCBI GenBank and generated confidence-scored predictions.',
-      'Visualized candidate recombination hotspots and breakpoints.'
-    ],
-    link: '',
-    linkLabel: ''
-  }
-]
-
 const projectPages = {
   arcadia: {
     number: '01',
