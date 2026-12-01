@@ -285,3 +285,56 @@ a.creative-card:hover { background: #ffffff15; border-color: #ffffff70; transfor
 @media (max-width: 420px) {
   .youtube-gallery { grid-template-columns: 1fr; }
 }
+
+
+/* Final shared header sizing: identical across homepage, archive, and creative pages. */
+.global-nav {
+  position: relative;
+  flex: 0 0 76px;
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+  box-sizing: border-box;
+  margin: 0;
+  padding-block: 0;
+  border-radius: 0;
+}
+.homepage > .global-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  flex-basis: 76px;
+}
+.archive-page > .global-nav {
+  margin-inline: calc(-1 * clamp(22px, 5.2vw, 84px));
+  width: calc(100% + 2 * clamp(22px, 5.2vw, 84px));
+}
+.content-page > .global-nav {
+  width: 100%;
+}
+.creative-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .global-nav {
+    flex-basis: 68px;
+    height: 68px;
+    min-height: 68px;
+    max-height: 68px;
+    padding-inline: 20px;
+    gap: 14px;
+  }
+  .homepage > .global-nav { flex-basis: 68px; }
+  .creative-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .creative-grid { grid-template-columns: 1fr; margin-top: 42px; }
+  .creative-card { min-height: 230px; }
+  .global-nav-links { gap: 12px; }
+  .global-nav-brand, .global-nav-links a, .global-nav-signout {
+    font-size: 9px;
+    letter-spacing: .11em;
+  }
+}

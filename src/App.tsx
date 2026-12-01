@@ -335,7 +335,10 @@ export default function App() {
                 <a className="creative-card creative-card-featured" href="/creative/youtube">
                   <span className="creative-card-index">01 / VIDEO</span><span className="creative-card-symbol">▶</span><span className="creative-card-title">YouTube</span><span className="creative-card-description">AMVs, anime edits, and video experiments.</span><span className="creative-card-arrow">EXPLORE ↗</span>
                 </a>
-                <div className="creative-card creative-card-future"><span className="creative-card-index">02 / IN PROGRESS</span><span className="creative-card-symbol">✳</span><span className="creative-card-title">Other projects</span><span className="creative-card-description">More creative work will find its place here.</span><span className="creative-card-arrow">COMING LATER</span></div>
+                <a className="creative-card" href="https://arcadia.net.gg/" target="_blank" rel="noreferrer">
+                  <span className="creative-card-index">02 / WEB PROJECT</span><span className="creative-card-symbol">↗</span><span className="creative-card-title">Arcadia</span><span className="creative-card-description">A separate project, over at arcadia.net.gg.</span><span className="creative-card-arrow">VISIT ARCADIA ↗</span>
+                </a>
+                <div className="creative-card creative-card-future"><span className="creative-card-index">03 / IN PROGRESS</span><span className="creative-card-symbol">✳</span><span className="creative-card-title">Other projects</span><span className="creative-card-description">More creative work will find its place here.</span><span className="creative-card-arrow">COMING LATER</span></div>
               </div>
             </>
           )}
