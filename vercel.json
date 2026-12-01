@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/archive",
+      "destination": "/"
+    },
+    {
+      "source": "/projects",
+      "destination": "/"
+    },
+    {
+      "source": "/journal",
+      "destination": "/"
+    },
+    {
+      "source": "/about",
+      "destination": "/"
+    },
+    {
+      "source": "/creative",
+      "destination": "/"
+    },
+    {
+      "source": "/creative/youtube",
+      "destination": "/"
+    }
+  ]
+}
