@@ -1,0 +1,1 @@
+# Dulcamara Rex — Coming Soon\n\nMinimal responsive React + TypeScript + Vite landing page.\n\n## Run locally\n```bash\nnpm install\nnpm run dev\n```\n\n## Production build\n```bash\nnpm run build\nnpm run preview\n```\n\nThe smoky grayscale background is CSS-generated; no image assets are required.
